@@ -1,0 +1,31 @@
+<form class="checker" id="checker" aria-labelledby="checker-title">
+  <div class="row">
+    <div>
+      <label for="ck-type">Vehicle type</label>
+      <select id="ck-type">
+        <option value="gas">Gasoline car, truck, SUV or van</option>
+        <option value="hybrid">Hybrid</option>
+        <option value="diesel">Diesel</option>
+        <option value="electric">Fully electric</option>
+        <option value="natgas">Natural gas</option>
+        <option value="motorcycle">Motorcycle</option>
+      </select>
+    </div>
+    <div>
+      <label for="ck-year">Model year</label>
+      <input id="ck-year" type="number" inputmode="numeric" min="1900" value="2015">
+    </div>
+    <div>
+      <label for="ck-reason">Why do you need it?</label>
+      <select id="ck-reason">
+        <option value="renewal">Registration renewal</option>
+        <option value="selling">Selling or transferring</option>
+        <option value="newres">New to California / out-of-state vehicle</option>
+      </select>
+    </div>
+  </div>
+  <label class="opt"><input type="checkbox" id="ck-heavy"> Rated over 14,000 lbs GVWR (heavy truck)</label>
+  <label class="opt"><input type="checkbox" id="ck-family"> Transfer is between close family members</label>
+  <div class="result" id="checker-result" aria-live="polite"><p>Enter your vehicle’s model year to see the answer.</p></div>
+  <p class="fine" style="margin-top:12px">A quick guide based on California DMV rules for vehicles registered in smog check areas like Sacramento County. Your DMV notice is the final word.</p>
+</form>
