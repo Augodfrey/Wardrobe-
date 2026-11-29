@@ -33,9 +33,24 @@
   var yearInput = form.querySelector('#ck-year');
   yearInput.max = thisYear + 1;
 
+  // Builds the answer with DOM nodes only (no innerHTML), so no text can ever run as code.
+  // A line is a string, or a list of strings and {text, href} links to pages on this site.
+  function para(line) {
+    var p = document.createElement('p');
+    [].concat(line).forEach(function (part) {
+      if (typeof part === 'string') { p.appendChild(document.createTextNode(part)); return; }
+      var a = document.createElement('a');
+      a.href = part.href; a.textContent = part.text;
+      p.appendChild(a);
+    });
+    return p;
+  }
   function say(kind, verdict, lines) {
     out.className = 'result ' + kind;
-    out.innerHTML = '<b class="verdict">' + verdict + '</b>' + lines.map(function (l) { return '<p>' + l + '</p>'; }).join('');
+    var v = document.createElement('b');
+    v.className = 'verdict'; v.textContent = verdict;
+    out.replaceChildren(v);
+    lines.forEach(function (l) { out.appendChild(para(l)); });
   }
 
   function check() {
@@ -45,17 +60,17 @@
     var heavy = form.querySelector('#ck-heavy').checked;
     var family = form.querySelector('#ck-family').checked;
     var age = thisYear - year; // model years old, roughly
-    var come = 'Smog Zone can test it: walk in Mon–Sat, 8 AM – 5 PM. <a href="/smog-check-coupons/">Bring the $39.75 coupon.</a>';
+    var come = ['Smog Zone can test it: walk in Mon–Sat, 8 AM – 5 PM. ', { text: 'Bring the $39.75 coupon.', href: '/smog-check-coupons/' }];
 
     if (!year || year < 1900 || year > thisYear + 1) {
       out.className = 'result';
-      out.innerHTML = '<p>Enter your vehicle’s model year to see the answer.</p>';
+      out.replaceChildren(para('Enter your vehicle’s model year to see the answer.'));
       return;
     }
     if (type === 'electric') return say('no', 'No smog check needed', ['Fully electric vehicles are exempt from California smog checks.']);
     if (type === 'motorcycle') return say('no', 'No smog check needed', ['Motorcycles are exempt from California smog checks.']);
     if (type === 'gas' && year <= 1975) return say('no', 'No smog check needed', ['Gasoline vehicles from model year 1975 and older are exempt.']);
-    if (type === 'diesel' && (year < 1998 || heavy)) return say('no', 'Not at a smog station', ['Diesel vehicles made before 1998, or rated over 14,000 lbs GVWR, don’t get a regular smog check. Heavy diesel trucks fall under CARB’s <a href="/clean-truck-check/">Clean Truck Check</a> program instead.']);
+    if (type === 'diesel' && (year < 1998 || heavy)) return say('no', 'Not at a smog station', [['Diesel vehicles made before 1998, or rated over 14,000 lbs GVWR, don’t get a regular smog check. Heavy diesel trucks fall under CARB’s ', { text: 'Clean Truck Check', href: '/clean-truck-check/' }, ' program instead.']]);
     if (type === 'natgas' && heavy) return say('no', 'No smog check needed', ['Natural gas vehicles rated over 14,000 lbs GVWR are exempt.']);
 
     if (reason === 'renewal') {

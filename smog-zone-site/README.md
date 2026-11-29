@@ -7,7 +7,8 @@ A rebuilt version of the Smog Zone site with every error from the website audit 
 - `dist/` – **the finished website.** Upload everything inside this folder to the web host.
 - `src/pages/` – the text of each page.
 - `src/snippets/` – blocks shared by several pages (the "Do I need a smog check?" tool).
-- `src/assets/` – styles, script and icon.
+- `src/assets/` – styles, script, icon and self-hosted fonts.
+- `SECURITY.md` – how the site is secured, and how to keep it that way.
 - `build.py` – rebuilds `dist/` from `src/`. Business name, address, phone, hours and prices are set **once**, at the top of this file.
 
 ## Making changes
@@ -39,8 +40,10 @@ These old addresses were merged into the pages above and now forward visitors au
 
 ## Going live
 
-**Option A – replace WordPress (simplest long term).** Upload `dist/` to the site's web root (via the host's file manager or FTP), replacing the WordPress files. Back up the old site first.
+**Option A – replace WordPress (recommended, most secure).** Back up the old site, then upload everything in `dist/`, including the hidden `.htaccess` file, to the site's web root using the host's file manager or SFTP. Then delete the old WordPress files and database.
 
-**Option B – keep WordPress.** Use these pages as the finished text and paste it into the WordPress pages, then fix the shared sidebar/footer under *Appearance → Widgets*.
+**Option A2 – host from this repository.** Connect Netlify or Cloudflare Pages to this GitHub repo (build command `python3 smog-zone-site/build.py`, output folder `smog-zone-site/dist`) and point the domain at it. The `_headers` and `_redirects` files are picked up automatically, and every change pushed here goes live on its own.
+
+**Option B – keep WordPress.** Use these pages as the finished text and paste it into the WordPress pages, then fix the shared sidebar/footer under *Appearance → Widgets*. The security settings in `SECURITY.md` won't apply in this case, so keep WordPress, its theme and its plugins updated.
 
 After going live, submit `https://ranchocordovasmogcheck.com/sitemap.xml` in Google Search Console, and check the Google Business Profile matches: same name, address, phone, and hours (Mon–Sat 8–5, Sunday closed).

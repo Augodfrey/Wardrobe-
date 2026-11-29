@@ -1,3 +1,9 @@
+/* Self-hosted fonts (SIL Open Font License). Latin subset only. */
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/Barlow-Condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/Barlow-Condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/Barlow-Condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/Inter-Variable.woff2) format("woff2")}
+
   :root{
     --red:#be1e2d; --red-dark:#a40e0f; --yellow:#fcb900;
     --ink:#1d2125; --ink-soft:#4a5158; --bg:#ffffff; --bg-alt:#f4f5f7;
@@ -237,3 +243,11 @@
 .lang{display:inline-block;margin-left:8px;font-size:.8rem;font-weight:700;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:6px}
 .hero-grid>*,.cta-grid>*,.grid-2>*,.grid-3>*,.content>*{min-width:0}
 @media (max-width:480px){.btn{white-space:normal;text-align:center}}
+/* utility classes (replace inline styles so the security policy can forbid them) */
+.m-0{margin:0}.mt-0{margin-top:0}.mt-s{margin-top:12px}.mt-m{margin-top:20px}.mt-l{margin-top:26px}.mb-s{margin:0 0 8px}
+.mx-auto{margin-left:auto;margin-right:auto}.narrow{max-width:760px;margin-left:auto;margin-right:auto}.narrow-wide{max-width:820px;margin-left:auto;margin-right:auto}
+.w-full{width:100%}.fs-sm{font-size:.9rem}.justify-center{justify-content:center}.align-start{align-items:start}
+.btn.alt.on-light{color:var(--ink)}
+.tel-big{font:800 1.8rem "Barlow Condensed",sans-serif;text-decoration:none}
+.content.wide-aside{grid-template-columns:minmax(0,1fr) 320px}
+@media (max-width:960px){.content.wide-aside{grid-template-columns:1fr}}
