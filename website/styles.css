@@ -1,6 +1,4 @@
-/* Default look: black and yellow. <html data-look="brand"> switches to white, blue and red. */
-:root { --bg: #080a0d; --raised: #13171e; --card: linear-gradient(#1d222b, #141920); --deep: #080a0d; --line: #2a303a; --edge: #4a5361; --ink: #fff; --soft: #d3d8df; --muted: #a6aeba; --accent: #ffc400; --accent-hi: #ffd23d; --on: #080a0d; --alt: #e3141c; --ok: #2bd07b; --glow: rgba(255, 196, 0, .3); --halo: #2a210a; --faq: #f3f4f6; --faq-ink: #080a0d; --faq-muted: #4b5361; }
-[data-look="brand"] { --bg: #fff; --raised: #f5f7fa; --card: linear-gradient(#fff, #fff); --deep: #fff; --line: #dde2e9; --edge: #aab3bf; --ink: #10151c; --soft: #343c47; --muted: #566070; --accent: #034db3; --accent-hi: #0a5dd0; --on: #fff; --alt: #d3121c; --ok: #1e9e55; --glow: rgba(3, 77, 179, .22); --halo: #e6effc; --faq: #fff; --faq-ink: #10151c; --faq-muted: #566070; }
+:root { --bg: #fff; --raised: #f5f7fa; --card: linear-gradient(#fff, #fff); --deep: #fff; --line: #dde2e9; --edge: #aab3bf; --ink: #10151c; --soft: #343c47; --muted: #566070; --accent: #034db3; --accent-hi: #0a5dd0; --on: #fff; --alt: #d3121c; --ok: #1e9e55; --glow: rgba(3, 77, 179, .22); --halo: #e6effc; --faq: #fff; --faq-ink: #10151c; --faq-muted: #566070; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { margin: 0; color: var(--ink); background: var(--bg); font: 17px/1.55 Archivo, Arial, sans-serif; }
@@ -26,9 +24,9 @@ svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; s
 h1, h2:not(.plain), .ticket strong, .plate strong, .stub strong, .ticker span, .cards li::before, .steps li::before { font-weight: 900; font-stretch: 125%; font-style: italic; line-height: .95; }
 h1, h2:not(.plain) { text-transform: uppercase; text-wrap: balance; letter-spacing: .01em; }
 h1 { font-size: clamp(29px, 3.9vw, 50px); margin: 0 0 30px; }
-h1 em { display: block; color: var(--accent); }
+h1 em { display: block; color: var(--alt); }
 h2:not(.plain) { font-size: clamp(27px, 3.1vw, 39px); margin: 0 0 20px; }
-h2:not(.plain)::before { content: ""; display: inline-block; width: .26em; height: .76em; margin-right: .34em; background: var(--accent); transform: skewX(-14deg); }
+h2:not(.plain)::before { content: ""; display: inline-block; width: .26em; height: .76em; margin-right: .34em; background: var(--alt); transform: skewX(-14deg); }
 h3 { font-size: 20px; font-weight: 800; line-height: 1.25; margin: 0 0 6px; }
 .plain { font-size: 20px; font-weight: 800; margin: 0 0 12px; line-height: 1.2; }
 
@@ -177,8 +175,7 @@ details p, .sources { color: var(--faq-muted); }
 .phone { font-size: 34px; font-weight: 900; font-stretch: 125%; font-style: italic; color: var(--accent); text-decoration: none; }
 #book form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 28px; border: 1px solid var(--accent); border-radius: 18px; background: var(--raised); }
 label { font-size: 15px; font-weight: 700; }
-input, select, textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; border: 1px solid #7a8494; border-radius: 10px; background: var(--bg); color: var(--ink); font: 16px Archivo, Arial, sans-serif; color-scheme: dark; }
-[data-look="brand"] :is(input, select, textarea) { color-scheme: light; }
+input, select, textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; border: 1px solid #7a8494; border-radius: 10px; background: var(--bg); color: var(--ink); font: 16px Archivo, Arial, sans-serif; }
 ::placeholder { color: var(--muted); }
 .full { grid-column: 1 / -1; }
 [hidden] { display: none !important; }
