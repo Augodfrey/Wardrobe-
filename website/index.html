@@ -74,7 +74,7 @@
             <div class="times" role="group" aria-labelledby="time-label"></div>
           </div>
           <a class="button big" href="#book" id="go">Book a Smog Check</a>
-          <p>Next, add your name and phone. We reply to confirm your time.</p>
+          <p id="pick-note">Next, add your name and phone. We reply to confirm your time.</p>
         </div>
         <div class="pair">
           <a class="button ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Directions</a>
@@ -206,19 +206,29 @@
         <h2>Book a smog check</h2>
         <p class="lead">Calling is fastest. Or send your details and we will get back to you.</p>
         <p><a class="phone" href="tel:+19163689152">(916) 368-9152</a></p>
-        <p class="intro">Your visit is not confirmed until we reply.</p>
+        <p class="intro" id="book-note">Your visit is not confirmed until we reply.</p>
       </div>
-      <!-- Sends to the send-message.php script on the current Smog Zone host. -->
+      <!-- Books straight into the shop app (see SHOP_APP below). If the app cannot be reached,
+           this sends a request to send-message.php on the current Smog Zone host instead. -->
       <form action="/send-message.php" method="post">
         <input type="hidden" name="form_type" value="appointment">
         <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
         <label>Full name <input id="name" name="name" autocomplete="name" required></label>
         <label>Phone <input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
         <label>Email <input id="email" name="email" type="email" autocomplete="email" required></label>
-        <label>Vehicle year, make and model <input id="vehicle" name="vehicle" placeholder="2018 Toyota Camry"></label>
+        <label>License plate <input id="plate" name="plate" maxlength="10" autocapitalize="characters"></label>
+        <input type="hidden" name="vehicle">
+        <div class="car full">
+          <label>Year <input id="year" name="year" inputmode="numeric" maxlength="4" placeholder="2018"></label>
+          <label>Make <input id="make" name="make" maxlength="40" placeholder="Toyota"></label>
+          <label>Model <input id="model" name="model" maxlength="40" placeholder="Camry"></label>
+        </div>
         <label>Preferred date <input id="date" name="preferred_date" type="date"></label>
         <label>Preferred time <select id="time" name="preferred_time"><option value="">Any time</option><option>8:00 AM</option><option>8:30 AM</option><option>9:00 AM</option><option>9:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option></select></label>
         <label class="full">Anything else? <textarea id="message" name="message" rows="3"></textarea></label>
+        <label class="tick full live" hidden><input id="use_coupon" name="use_coupon" type="checkbox" checked> <span>Use the $39.75 online coupon</span></label>
+        <label class="tick full live" hidden><input id="sms_opt_in" name="sms_opt_in" type="checkbox"> <span>Text me a confirmation and updates about my visit. Message and data rates may apply. Reply STOP to opt out.</span></label>
+        <p class="result full" role="status" hidden></p>
         <button class="button full" type="submit">Send request</button>
       </form>
     </div>
@@ -282,10 +292,14 @@ document.getElementById('show').addEventListener('click', () => document.getElem
   document.querySelector(`[data-day="${day}"]`).classList.add('today');
 })();
 
-// Day and time picker. Every 30 minutes, 8:00 AM to 4:30 PM, Monday to Saturday, shop time.
-// The form's date and time fields hold the choice; the buttons at the top only set them.
+// Day and time picker, live from the shop app: times already booked, or needed for cars on
+// open work orders, are left out. If the app can't be reached, customers can still ask for a
+// time (every 30 minutes, 8:00 AM to 4:30 PM, Monday to Saturday) and the shop confirms it.
+const SHOP_APP = 'https://smog-shop-manager.vercel.app';
 (() => {
-  const dateField = document.getElementById('date'), timeField = document.getElementById('time');
+  const $ = id => document.getElementById(id);
+  const form = document.querySelector('#book form'), send = form.querySelector('[type=submit]'), result = form.querySelector('.result');
+  const dateField = $('date'), timeField = $('time');
   const daysBox = document.querySelector('.days'), timesBox = document.querySelector('.times');
   const all = [...timeField.options].slice(1).map(o => o.text);
   const minutes = t => { const [, h, m, half] = t.match(/(\d+):(\d+) (AM|PM)/); return (h % 12 + (half === 'PM' ? 12 : 0)) * 60 + Number(m); };
@@ -293,13 +307,22 @@ document.getElementById('show').addEventListener('click', () => document.getElem
   const today = `${p.year}-${p.month}-${p.day}`, now = p.hour * 60 + Number(p.minute);
   const day = iso => new Date(iso + 'T12:00:00Z');
   const label = (iso, options) => day(iso).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
-  const timesFor = iso => !iso || day(iso).getUTCDay() === 0 || iso < today ? [] : all.filter(t => iso > today || minutes(t) > now);
+  let live = null; // Map of date -> [{ time, label }] once the shop app answers
 
-  const days = [];
-  for (let d = day(today); days.length < 6; d.setUTCDate(d.getUTCDate() + 1)) {
-    const iso = d.toISOString().slice(0, 10);
-    if (timesFor(iso).length) days.push(iso);
-  }
+  const timesFor = iso => {
+    if (!iso) return [];
+    if (live) return (live.get(iso) ?? []).map(t => t.label);
+    return day(iso).getUTCDay() === 0 || iso < today ? [] : all.filter(t => iso > today || minutes(t) > now);
+  };
+  const daysToShow = () => {
+    if (live) return [...live.keys()].slice(0, 12);
+    const out = [];
+    for (let d = day(today); out.length < 6; d.setUTCDate(d.getUTCDate() + 1)) {
+      const iso = d.toISOString().slice(0, 10);
+      if (timesFor(iso).length) out.push(iso);
+    }
+    return out;
+  };
   const button = (box, pressed, lines, onClick) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -309,24 +332,80 @@ document.getElementById('show').addEventListener('click', () => document.getElem
     box.append(b);
   };
   const draw = () => {
-    const iso = dateField.value, open = timesFor(iso);
-    dateField.setCustomValidity(iso && !open.length ? 'We are closed then. Please pick another day, Monday to Saturday.' : '');
-    [...timeField.options].slice(1).forEach(o => { o.hidden = o.disabled = Boolean(iso) && !open.includes(o.text); });
-    if (timeField.selectedOptions[0]?.disabled) timeField.value = '';
+    const iso = dateField.value, open = timesFor(iso), chosen = timeField.value;
+    dateField.setCustomValidity(iso && !open.length ? 'No open times that day. Please pick another day.' : '');
+    timeField.replaceChildren(new Option(live ? 'Choose a time' : 'Any time', ''), ...open.map(t => new Option(t, t)));
+    timeField.value = open.includes(chosen) ? chosen : '';
     const focused = [daysBox, timesBox].map(b => [...b.children].indexOf(document.activeElement));
     daysBox.replaceChildren();
     timesBox.replaceChildren();
-    days.forEach(d => button(daysBox, d === iso, [d === today ? 'Today' : label(d, { weekday: 'short' }), label(d, { month: 'short', day: 'numeric' })], () => { dateField.value = d; draw(); }));
+    daysToShow().forEach(d => button(daysBox, d === iso, [d === today ? 'Today' : label(d, { weekday: 'short' }), label(d, { month: 'short', day: 'numeric' })], () => { dateField.value = d; draw(); }));
     open.forEach(t => button(timesBox, t === timeField.value, [t], () => { timeField.value = t; draw(); }));
     [daysBox, timesBox].forEach((b, i) => b.children[focused[i]]?.focus({ preventScroll: true }));
-    document.getElementById('go').textContent = iso && timeField.value ? `Book ${label(iso, { weekday: 'short', month: 'short', day: 'numeric' })} at ${timeField.value}` : 'Book a Smog Check';
+    $('go').textContent = iso && timeField.value ? `Book ${label(iso, { weekday: 'short', month: 'short', day: 'numeric' })} at ${timeField.value}` : 'Book a Smog Check';
   };
+  const say = (text, bad) => { result.textContent = text; result.classList.toggle('bad', Boolean(bad)); result.hidden = !text; };
+
+  const refresh = async () => {
+    try {
+      const r = await fetch(SHOP_APP + '/book/api', { signal: AbortSignal.timeout(8000) });
+      const data = await r.json();
+      if (!r.ok || !data.enabled || !data.days.length) return;
+      const first = !live;
+      live = new Map(data.days.map(d => [d.date, d.times]));
+      if (first) {
+        document.querySelectorAll('.live').forEach(e => { e.hidden = false; });
+        $('email').required = false;
+        dateField.required = timeField.required = true;
+        dateField.max = [...live.keys()].at(-1);
+        send.textContent = 'Book appointment';
+        $('pick-note').textContent = 'These are our open times right now. Next, add your name and phone.';
+        $('book-note').textContent = 'Your time is held as soon as you book.';
+        if (!live.has(dateField.value)) dateField.value = [...live.keys()][0];
+      }
+      draw();
+    } catch { /* keep the request form */ }
+  };
+
+  form.addEventListener('submit', async e => {
+    form.elements.vehicle.value = ['year', 'make', 'model', 'plate'].map(n => form.elements[n].value.trim()).filter(Boolean).join(' ');
+    if (!live) return; // normal request to send-message.php
+    e.preventDefault();
+    const iso = dateField.value, slot = live.get(iso)?.find(t => t.label === timeField.value);
+    if (!slot || send.disabled) return;
+    const body = new FormData();
+    for (const n of ['name', 'phone', 'email', 'year', 'make', 'model', 'plate', 'website']) body.set(n, form.elements[n].value);
+    body.set('notes', form.elements.message.value);
+    body.set('date', iso);
+    body.set('time', slot.time);
+    if ($('use_coupon').checked) { body.set('use_coupon', 'on'); body.set('coupon_code', 'ONLINE'); }
+    if ($('sms_opt_in').checked) body.set('sms_opt_in', 'on');
+    send.disabled = true;
+    send.textContent = 'Booking…';
+    say('');
+    try {
+      const r = await fetch(SHOP_APP + '/book/api', { method: 'POST', body });
+      const data = await r.json();
+      if (data.ok) {
+        const when = `${label(iso, { weekday: 'long', month: 'long', day: 'numeric' })} at ${slot.label}`;
+        form.reset();
+        say(`You're booked for ${when}.${data.coupon ? ' Your coupon is on the appointment.' : ''} To change it, call (916) 368-9152.`);
+        dateField.value = iso;
+      } else say(data.error || 'Something went wrong. Please call (916) 368-9152.', true);
+    } catch { say('We could not confirm your booking. Please call (916) 368-9152 before you come in.', true); }
+    send.disabled = false;
+    send.textContent = 'Book appointment';
+    await refresh();
+  });
+
   dateField.min = today;
-  dateField.value = days[0];
+  dateField.value = daysToShow()[0];
   dateField.addEventListener('input', draw);
   timeField.addEventListener('change', draw);
   document.querySelector('.picker').hidden = false;
   draw();
+  refresh();
+  setInterval(() => { if (live && !document.hidden) refresh(); }, 60000);
 })();
 </script>
 </body>

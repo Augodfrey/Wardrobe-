@@ -181,6 +181,12 @@ input, select, textarea { display: block; width: 100%; min-height: 48px; margin-
 [data-look="brand"] :is(input, select, textarea) { color-scheme: light; }
 ::placeholder { color: var(--muted); }
 .full { grid-column: 1 / -1; }
+[hidden] { display: none !important; }
+.car { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 12px; }
+.tick { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
+.tick input { flex: none; width: 22px; min-height: 22px; margin: 0; accent-color: var(--accent); }
+.result { margin: 0; padding: 14px; border: 2px solid var(--ok); border-radius: 10px; font-weight: 700; }
+.result.bad { border-color: #ff5a52; }
 .trap { position: absolute; left: -9999px; }
 
 .visit { display: grid; grid-template-columns: 1.200fr 1fr 1.200fr; gap: 48px; align-items: start; }
