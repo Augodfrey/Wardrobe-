@@ -55,6 +55,12 @@ nav a:hover { color: var(--accent); }
 .status[hidden] { display: none; }
 .status i { width: 9px; height: 9px; border-radius: 50%; background: #ff5a52; }
 .status.open i { background: var(--ok); box-shadow: 0 0 0 3px rgba(43, 208, 123, .22); }
+.where { display: flex; align-items: center; gap: 12px; margin: -8px 0 24px; text-decoration: none; line-height: 1.4; }
+.where svg { width: 28px; height: 28px; color: var(--alt); }
+.where span { color: var(--soft); font-size: 16px; }
+.where b { display: block; color: var(--ink); font-size: 18px; }
+.where:hover b { text-decoration: underline; }
+.landmark { padding: 14px 16px; border-left: 4px solid var(--alt); background: var(--bg); }
 .ticket { display: grid; gap: 7px; padding: 18px 20px; border-radius: 18px; background: var(--accent); color: var(--on); text-decoration: none; font-size: 15px; box-shadow: 0 12px 44px -10px var(--glow); }
 .ticket-name { display: flex; gap: 9px; align-items: center; font-size: 17px; font-weight: 800; white-space: nowrap; }
 .pill { margin-left: auto; padding: 4px 12px; border-radius: 99px; background: var(--bg); color: var(--accent); font-size: 14px; white-space: nowrap; }
