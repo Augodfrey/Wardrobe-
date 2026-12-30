@@ -62,18 +62,13 @@
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap">
-      <div class="hero-main">
+      <div class="hero-head">
         <p class="status" hidden><i></i><span></span></p>
         <h1>Smog checks. <em>10–15 minutes.</em></h1>
         <a class="where" href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span><b>Beside Quick Fit Tires on Folsom Blvd</b>Cross streets: Routier Rd and La Loma Dr</span></a>
-        <a class="ticket" href="#coupon">
-          <span class="ticket-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v12"/></svg>Smog Check Coupon <span class="pill">Free retest</span></span>
-          <strong>$39.75</strong>
-          <b>Smog check · Most cars and light trucks 2000 and newer</b>
-          <span class="tear"></span>
-          <b>Show this at the counter before your test, printed or on your phone.</b>
-          <small>Plus the $8.25 certificate. Some trucks, SUVs and vans cost extra.</small>
-        </a>
+      </div>
+      <a class="hero-coupon" href="#coupon"><img src="images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="1024" height="1527"></a>
+      <div class="hero-main">
         <div class="bookbox">
           <h2 class="plain">Book a smog check</h2>
           <div class="picker" hidden>
@@ -93,10 +88,6 @@
         <a class="more" href="#faq"><span><b>Does your DMV notice say STAR?</b><small>We are STAR certified, so you can test here</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         <div class="badges"><img src="images/icon.png" alt="Smog Check" width="192" height="192"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.200 1.400 6.300L12 16.800 6.300 20l1.400-6.300L3 9.500l6.300-.7z"/></svg>STAR Certified</span></div>
         <p class="lead">Smog checks for registration renewals, vehicle sales and out-of-state vehicles, all on Folsom Boulevard in Rancho Cordova.</p>
-      </div>
-      <div class="hero-art">
-        <img src="images/logo.png" alt="" width="560" height="98">
-        <img class="shop" src="images/storefront.jpg" alt="The Smog Zone storefront on Folsom Boulevard" width="1024" height="768">
       </div>
     </div>
   </section>
@@ -148,16 +139,13 @@
 
   <section class="raised" id="coupon">
     <div class="wrap coupon">
-      <div><h2>Smog coupon</h2><p class="intro">No sign-up needed. Show it on your phone or print it, then book or drive in.</p></div>
-      <div class="stub">
-        <div class="stub-l"><img src="images/logo.png" alt="Smog Zone" width="560" height="98"><div><small>Smog Check Coupon</small><strong>$39.75</strong><b>Most cars 2000 and newer</b></div></div>
-        <div class="stub-r">
-          <small>Free retest if your vehicle doesn’t pass</small>
-          <h3>Show This at the Counter</h3>
-          <p>Plus the $8.25 certificate. Some trucks, SUVs and vans cost extra. 1999 and older vehicles are regular price. Restrictions apply.</p>
-          <div class="actions"><a class="button" href="#book">Book With Coupon</a><button class="button ghost" type="button" id="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v12"/></svg>Show Coupon</button><button class="button ghost" type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Print</button></div>
-        </div>
+      <div>
+        <h2>Smog coupon</h2>
+        <p class="lead">No sign-up needed. Show it on your phone or print it, then book or drive in.</p>
+        <p class="intro">Plus the $8.25 certificate. Some trucks, SUVs and vans cost extra. 1999 and older vehicles are regular price. Restrictions apply.</p>
+        <div class="actions"><a class="button" href="#book">Book With Coupon</a><button class="button ghost" type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Print</button><a class="button ghost" href="images/coupon.jpg" download="smog-zone-coupon.jpg">Save to Phone</a></div>
       </div>
+      <img class="coupon-img" src="images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="1024" height="1527" loading="lazy">
     </div>
   </section>
 
@@ -193,6 +181,17 @@
       </ul>
     </div>
   </section>
+
+  <section class="raised" id="reviews" hidden>
+    <div class="wrap">
+      <h2>What drivers say</h2>
+      <p class="score"><strong></strong><span class="stars"></span><span class="count-text"></span></p>
+      <ul class="reviews"></ul>
+      <p class="credit">Reviews and rating from <span translate="no">Google Maps</span>, in the order Google shows them. <a href="https://support.google.com/contributionpolicy/answer/7400114">Google’s review policy</a></p>
+      <a class="under" id="all-reviews" href="https://www.google.com/maps/search/?api=1&amp;query=Smog+Zone+10083+Folsom+Blvd+Rancho+Cordova+CA">See All Reviews on Google</a>
+    </div>
+  </section>
+  <div id="reviews-mark"></div>
 
   <section class="light" id="faq">
     <div class="wrap faq">
@@ -250,8 +249,8 @@
         <p class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><a href="tel:+19163689152">(916) 368-9152</a></p>
         <div class="actions"><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670">Get Directions</a><a class="button ghost" href="tel:+19163689152">Call</a></div>
       </div>
-      <div><h3>Hours</h3><table><tr data-day=1><th scope="row">Monday</th><td>8 AM–5 PM</td></tr><tr data-day=2><th scope="row">Tuesday</th><td>8 AM–5 PM</td></tr><tr data-day=3><th scope="row">Wednesday</th><td>8 AM–5 PM</td></tr><tr data-day=4><th scope="row">Thursday</th><td>8 AM–5 PM</td></tr><tr data-day=5><th scope="row">Friday</th><td>8 AM–5 PM</td></tr><tr data-day=6><th scope="row">Saturday</th><td>8 AM–5 PM</td></tr><tr data-day=0><th scope="row">Sunday</th><td>Closed</td></tr></table><p class="note">Holiday hours can differ. Call ahead to confirm.</p></div>
-      <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span><b>Beside Quick Fit Tires</b><small>Open in Google Maps</small></a>
+      <div><h3>Hours</h3><table><tr data-day=1><th scope="row">Monday</th><td>8 AM–5 PM</td></tr><tr data-day=2><th scope="row">Tuesday</th><td>8 AM–5 PM</td></tr><tr data-day=3><th scope="row">Wednesday</th><td>8 AM–5 PM</td></tr><tr data-day=4><th scope="row">Thursday</th><td>8 AM–5 PM</td></tr><tr data-day=5><th scope="row">Friday</th><td>8 AM–5 PM</td></tr><tr data-day=6><th scope="row">Saturday</th><td>8 AM–5 PM</td></tr><tr data-day=0><th scope="row">Sunday</th><td>Closed</td></tr></table><p class="credit" id="hours-credit" hidden>Hours from <span translate="no">Google Maps</span></p><p class="note">Holiday hours can differ. Call ahead to confirm.</p></div>
+      <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670"><img src="images/storefront.jpg" alt="The Smog Zone storefront on Folsom Boulevard" width="1024" height="768" loading="lazy"><b>Beside Quick Fit Tires</b><small>Open in Google Maps</small></a>
     </div>
   </section>
 
@@ -279,11 +278,9 @@
   <a href="#coupon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v12"/></svg>Coupon</a>
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Directions</a>
 </div>
-<dialog id="big"><img src="images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="1024" height="1527"><form method="dialog"><button class="button">Close</button></form></dialog>
 <img class="print-coupon" src="images/coupon.jpg" alt="">
 <script>
 document.getElementById('print').addEventListener('click', () => window.print());
-document.getElementById('show').addEventListener('click', () => document.getElementById('big').showModal());
 
 // Open/closed badge, always in the shop's own time zone. Mon–Sat, 8 AM–5 PM.
 (() => {
@@ -298,6 +295,75 @@ document.getElementById('show').addEventListener('click', () => document.getElem
   badge.classList.toggle('open', open);
   badge.hidden = false;
   document.querySelector(`[data-day="${day}"]`).classList.add('today');
+})();
+
+// Open/closed and hours from the Google Business Profile, holidays included. Until Google
+// answers, or if it can't, the badge above uses the usual hours.
+(() => {
+  const badge = document.querySelector('.status');
+  const shop = { timeZone: 'America/Los_Angeles' };
+  const clock = d => d.toLocaleTimeString('en-US', { ...shop, hour: 'numeric', minute: '2-digit' }).replace(':00', '');
+  const dayOf = d => d.toLocaleDateString('en-CA', shop);
+  const load = async () => {
+    try {
+      const r = await fetch('/api/google?part=hours');
+      if (!r.ok) return;
+      const g = await r.json();
+      const shut = g.status === 'CLOSED_TEMPORARILY' || g.status === 'CLOSED_PERMANENTLY';
+      if (!shut && typeof g.openNow !== 'boolean') return;
+      const open = g.openNow && !shut, change = open ? g.nextClose : g.nextOpen;
+      let text = open ? 'Open now' : shut ? 'Temporarily closed' : 'Closed now';
+      if (change && !shut) {
+        const at = new Date(change), today = dayOf(new Date());
+        const when = dayOf(at) === today ? 'today' : dayOf(at) === dayOf(new Date(Date.now() + 864e5)) ? 'tomorrow' : at.toLocaleDateString('en-US', { ...shop, weekday: 'long' });
+        text += open ? ` until ${clock(at)}` : `. Opens ${when} at ${clock(at)}`;
+        const wait = at - Date.now() + 5000;
+        if (wait > 0 && wait < 864e5) setTimeout(load, wait); // check again when that changes
+      }
+      badge.querySelector('span').textContent = text;
+      badge.classList.toggle('open', open);
+      const week = Object.fromEntries(g.week.map(line => { const i = line.indexOf(': '); return [line.slice(0, 3), line.slice(i + 2).replaceAll(':00', '')]; }));
+      document.querySelectorAll('tr').forEach(row => {
+        const hours = week[row.cells[0].textContent.slice(0, 3)];
+        if (hours) row.cells[1].textContent = hours;
+      });
+      document.getElementById('hours-credit').hidden = !g.week.length;
+    } catch { /* keep the usual hours */ }
+  };
+  load();
+})();
+
+// Google reviews, fetched only when a visitor scrolls near them
+(() => {
+  const section = document.getElementById('reviews'), list = section.querySelector('.reviews');
+  const el = (tag, name, text) => { const e = document.createElement(tag); if (name) e.className = name; if (text) e.textContent = text; return e; };
+  const link = (e, url) => { if (/^https:\/\//.test(url ?? '')) { e.href = url; e.rel = 'noopener'; } return e; };
+  const stars = n => { const s = el('span', 'stars', '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} out of 5 stars`); return s; };
+  const load = async () => {
+    try {
+      const r = await fetch('/api/google?part=reviews');
+      if (!r.ok) return;
+      const g = await r.json();
+      if (!g.rating || !g.reviews.length) return;
+      section.querySelector('.score strong').textContent = g.rating.toFixed(1);
+      section.querySelector('.score .stars').replaceWith(stars(g.rating));
+      section.querySelector('.count-text').textContent = `${g.count} reviews on Google`;
+      link(document.getElementById('all-reviews'), g.url);
+      list.replaceChildren(...g.reviews.map(v => {
+        const item = el('li'), who = el('div', 'who'), name = el('div');
+        if (/^https:\/\//.test(v.photo ?? '')) { const img = el('img'); img.src = v.photo; img.alt = ''; img.width = img.height = 44; img.referrerPolicy = 'no-referrer'; who.append(img); }
+        name.append(link(el('a', '', v.name || 'Google user'), v.profile), el('small', '', v.when));
+        who.append(name);
+        item.append(who, stars(v.rating));
+        if (v.text) item.append(el('p', '', v.text));
+        if (v.url) item.append(link(el('a', 'read', 'Read on Google'), v.url));
+        return item;
+      }));
+      section.hidden = false;
+    } catch { /* leave the section hidden */ }
+  };
+  const near = new IntersectionObserver(seen => { if (seen.some(x => x.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '600px' });
+  near.observe(document.getElementById('reviews-mark'));
 })();
 
 // Day and time picker, live from the shop app: times already booked, or needed for cars on
