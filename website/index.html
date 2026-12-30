@@ -6,6 +6,12 @@
 <title>Smog Zone | Smog Check in Rancho Cordova, CA</title>
 <meta name="description" content="STAR certified 10–15 minute smog checks at 10083 Folsom Blvd, Suite D, Rancho Cordova, beside Quick Fit Tires. $39.75 with coupon plus $8.25 certificate. Open Monday to Saturday, 8 AM to 5 PM. Call (916) 368-9152.">
 <meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://smogzone.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smogzone.net/">
+<meta property="og:title" content="Smog Zone | Smog Check in Rancho Cordova, CA">
+<meta property="og:description" content="STAR certified smog checks in 10–15 minutes. $39.75 with coupon plus $8.25 certificate. Beside Quick Fit Tires on Folsom Blvd.">
+<meta property="og:image" content="https://smogzone.net/images/storefront.jpg">
 <link rel="icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +22,8 @@
   "@context": "https://schema.org",
   "@type": "AutomotiveBusiness",
   "name": "Smog Zone",
+  "url": "https://smogzone.net/",
+  "image": "https://smogzone.net/images/storefront.jpg",
   "telephone": "+1-916-368-9152",
   "address": {
     "@type": "PostalAddress",
@@ -75,7 +83,7 @@
             <div class="times" role="group" aria-labelledby="time-label"></div>
           </div>
           <a class="button big" href="#book" id="go">Book a Smog Check</a>
-          <p id="pick-note">Next, add your name and phone. We reply to confirm your time.</p>
+          <p id="pick-note">These are our open times right now. Next, add your name and phone.</p>
         </div>
         <div class="pair">
           <a class="button ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Directions</a>
@@ -166,7 +174,7 @@
     <div class="wrap">
       <h2>How a visit works</h2>
       <ol class="cards">
-        <li><h3>Book or Drive In</h3><p>Send a request for a set time or just come by.</p><a class="under" href="#book">Book a Time</a></li>
+        <li><h3>Book or Drive In</h3><p>Pick a set time online or just come by.</p><a class="under" href="#book">Book a Time</a></li>
         <li><h3>Bring Your Paperwork</h3><p>Your DMV renewal notice if you have one, plus the vehicle.</p><a class="under" href="#coupon">Get the Coupon</a></li>
         <li><h3>Leave With an Answer</h3><p>You will know whether your vehicle passed before you go.</p></li>
       </ol>
@@ -190,7 +198,7 @@
     <div class="wrap faq">
       <h2>Questions drivers ask us</h2>
       <div>
-        <details><summary>Do I need an appointment?</summary><p>No. Walk in Monday to Saturday, 8 AM to 5 PM. If you would like a set time, call or send a request below.</p></details>
+        <details><summary>Do I need an appointment?</summary><p>No. Walk in Monday to Saturday, 8 AM to 5 PM. If you would like a set time, call or book online below.</p></details>
         <details><summary>How long does it take?</summary><p>The test takes 10–15 minutes. If other cars are ahead of you, there may be a short wait first.</p></details>
         <details><summary>Does my vehicle need a smog check?</summary><p>Your DMV renewal notice will say so. It depends on the vehicle's type, model year and where it is registered. A sale or an out-of-state registration can also require one.</p></details>
         <details><summary>What is a STAR station?</summary><p>STAR stations can inspect vehicles that the DMV directs to a STAR station, as well as other eligible vehicles. If your notice says STAR, you need a STAR station.</p></details>
@@ -206,32 +214,29 @@
     <div class="wrap two">
       <div>
         <h2>Book a smog check</h2>
-        <p class="lead">Calling is fastest. Or send your details and we will get back to you.</p>
+        <p class="lead">Pick an open time below, or call and we will book it for you.</p>
         <p><a class="phone" href="tel:+19163689152">(916) 368-9152</a></p>
-        <p class="intro" id="book-note">Your visit is not confirmed until we reply.</p>
+        <p class="intro" id="book-note">Your time is held as soon as you book.</p>
       </div>
-      <!-- Books straight into the shop app (see SHOP_APP below). If the app cannot be reached,
-           this sends a request to send-message.php on the current Smog Zone host instead. -->
-      <form action="/send-message.php" method="post">
-        <input type="hidden" name="form_type" value="appointment">
+      <!-- Books straight into the shop app (see SHOP_APP below). -->
+      <form>
         <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
         <label>Full name <input id="name" name="name" autocomplete="name" required></label>
         <label>Phone <input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
-        <label>Email <input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label>Email (optional) <input id="email" name="email" type="email" autocomplete="email"></label>
         <label>License plate <input id="plate" name="plate" maxlength="10" autocapitalize="characters"></label>
-        <input type="hidden" name="vehicle">
         <div class="car full">
           <label>Year <input id="year" name="year" inputmode="numeric" maxlength="4" placeholder="2018"></label>
           <label>Make <input id="make" name="make" maxlength="40" placeholder="Toyota"></label>
           <label>Model <input id="model" name="model" maxlength="40" placeholder="Camry"></label>
         </div>
-        <label>Preferred date <input id="date" name="preferred_date" type="date"></label>
-        <label>Preferred time <select id="time" name="preferred_time"><option value="">Any time</option><option>8:00 AM</option><option>8:30 AM</option><option>9:00 AM</option><option>9:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option></select></label>
+        <label>Date <input id="date" name="preferred_date" type="date"></label>
+        <label>Time <select id="time" name="preferred_time"><option value="">Choose a time</option></select></label>
         <label class="full">Anything else? <textarea id="message" name="message" rows="3"></textarea></label>
-        <label class="tick full live" hidden><input id="use_coupon" name="use_coupon" type="checkbox" checked> <span>Use the $39.75 online coupon</span></label>
-        <label class="tick full live" hidden><input id="sms_opt_in" name="sms_opt_in" type="checkbox"> <span>Text me a confirmation and updates about my visit. Message and data rates may apply. Reply STOP to opt out.</span></label>
+        <label class="tick full"><input id="use_coupon" name="use_coupon" type="checkbox" checked> <span>Use the $39.75 online coupon</span></label>
+        <label class="tick full"><input id="sms_opt_in" name="sms_opt_in" type="checkbox"> <span>Text me a confirmation and updates about my visit. Message and data rates may apply. Reply STOP to opt out.</span></label>
         <p class="result full" role="status" hidden></p>
-        <button class="button full" type="submit">Send request</button>
+        <button class="button full" type="submit">Book appointment</button>
       </form>
     </div>
   </section>
@@ -296,36 +301,18 @@ document.getElementById('show').addEventListener('click', () => document.getElem
 })();
 
 // Day and time picker, live from the shop app: times already booked, or needed for cars on
-// open work orders, are left out. If the app can't be reached, customers can still ask for a
-// time (every 30 minutes, 8:00 AM to 4:30 PM, Monday to Saturday) and the shop confirms it.
+// open work orders, are left out. If the app can't be reached, customers are asked to call.
 const SHOP_APP = 'https://smog-shop-manager.vercel.app';
 (() => {
   const $ = id => document.getElementById(id);
   const form = document.querySelector('#book form'), send = form.querySelector('[type=submit]'), result = form.querySelector('.result');
   const dateField = $('date'), timeField = $('time');
   const daysBox = document.querySelector('.days'), timesBox = document.querySelector('.times');
-  const all = [...timeField.options].slice(1).map(o => o.text);
-  const minutes = t => { const [, h, m, half] = t.match(/(\d+):(\d+) (AM|PM)/); return (h % 12 + (half === 'PM' ? 12 : 0)) * 60 + Number(m); };
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  const today = `${p.year}-${p.month}-${p.day}`, now = p.hour * 60 + Number(p.minute);
-  const day = iso => new Date(iso + 'T12:00:00Z');
-  const label = (iso, options) => day(iso).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const label = (iso, options) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
   let live = null; // Map of date -> [{ time, label }] once the shop app answers
+  const timesFor = iso => (live?.get(iso) ?? []).map(t => t.label);
 
-  const timesFor = iso => {
-    if (!iso) return [];
-    if (live) return (live.get(iso) ?? []).map(t => t.label);
-    return day(iso).getUTCDay() === 0 || iso < today ? [] : all.filter(t => iso > today || minutes(t) > now);
-  };
-  const daysToShow = () => {
-    if (live) return [...live.keys()].slice(0, 12);
-    const out = [];
-    for (let d = day(today); out.length < 6; d.setUTCDate(d.getUTCDate() + 1)) {
-      const iso = d.toISOString().slice(0, 10);
-      if (timesFor(iso).length) out.push(iso);
-    }
-    return out;
-  };
   const button = (box, pressed, lines, onClick) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -335,45 +322,52 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     box.append(b);
   };
   const draw = () => {
+    if (!live) return;
     const iso = dateField.value, open = timesFor(iso), chosen = timeField.value;
     dateField.setCustomValidity(iso && !open.length ? 'No open times that day. Please pick another day.' : '');
-    timeField.replaceChildren(new Option(live ? 'Choose a time' : 'Any time', ''), ...open.map(t => new Option(t, t)));
+    timeField.replaceChildren(new Option('Choose a time', ''), ...open.map(t => new Option(t, t)));
     timeField.value = open.includes(chosen) ? chosen : '';
     const focused = [daysBox, timesBox].map(b => [...b.children].indexOf(document.activeElement));
     daysBox.replaceChildren();
     timesBox.replaceChildren();
-    daysToShow().forEach(d => button(daysBox, d === iso, [d === today ? 'Today' : label(d, { weekday: 'short' }), label(d, { month: 'short', day: 'numeric' })], () => { dateField.value = d; draw(); }));
+    [...live.keys()].slice(0, 12).forEach(d => button(daysBox, d === iso, [d === today ? 'Today' : label(d, { weekday: 'short' }), label(d, { month: 'short', day: 'numeric' })], () => { dateField.value = d; draw(); }));
     open.forEach(t => button(timesBox, t === timeField.value, [t], () => { timeField.value = t; draw(); }));
     [daysBox, timesBox].forEach((b, i) => b.children[focused[i]]?.focus({ preventScroll: true }));
     $('go').textContent = iso && timeField.value ? `Book ${label(iso, { weekday: 'short', month: 'short', day: 'numeric' })} at ${timeField.value}` : 'Book a Smog Check';
   };
   const say = (text, bad) => { result.textContent = text; result.classList.toggle('bad', Boolean(bad)); result.hidden = !text; };
 
+  // Booking is only offered while the shop app answers
+  const offline = off => {
+    document.querySelector('.picker').hidden = off;
+    $('pick-note').textContent = off ? 'Online booking is not available right now. Call us or just drive in.' : 'These are our open times right now. Next, add your name and phone.';
+    $('go').href = off ? 'tel:+19163689152' : '#book';
+    if (off) $('go').textContent = 'Call (916) 368-9152';
+    send.disabled = off;
+    say(off ? 'Online booking is not available right now. Please call (916) 368-9152.' : '', off);
+  };
   const refresh = async () => {
     try {
-      const r = await fetch(SHOP_APP + '/book/api', { signal: AbortSignal.timeout(8000) });
+      const r = await fetch(SHOP_APP + '/book/api', { signal: AbortSignal.timeout(20000) });
       const data = await r.json();
-      if (!r.ok || !data.enabled || !data.days.length) return;
+      if (!r.ok || !data.enabled || !data.days.length) throw new Error('unavailable');
       const first = !live;
       live = new Map(data.days.map(d => [d.date, d.times]));
+      dateField.max = [...live.keys()].at(-1);
       if (first) {
-        document.querySelectorAll('.live').forEach(e => { e.hidden = false; });
-        $('email').required = false;
-        dateField.required = timeField.required = true;
-        dateField.max = [...live.keys()].at(-1);
-        send.textContent = 'Book appointment';
-        $('pick-note').textContent = 'These are our open times right now. Next, add your name and phone.';
-        $('book-note').textContent = 'Your time is held as soon as you book.';
+        offline(false);
         if (!live.has(dateField.value)) dateField.value = [...live.keys()][0];
       }
       draw();
-    } catch { /* keep the request form */ }
+    } catch {
+      live = null;
+      offline(true);
+    }
   };
 
   form.addEventListener('submit', async e => {
-    form.elements.vehicle.value = ['year', 'make', 'model', 'plate'].map(n => form.elements[n].value.trim()).filter(Boolean).join(' ');
-    if (!live) return; // normal request to send-message.php
     e.preventDefault();
+    if (!live) return;
     const iso = dateField.value, slot = live.get(iso)?.find(t => t.label === timeField.value);
     if (!slot || send.disabled) return;
     const body = new FormData();
@@ -396,19 +390,19 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
         dateField.value = iso;
       } else say(data.error || 'Something went wrong. Please call (916) 368-9152.', true);
     } catch { say('We could not confirm your booking. Please call (916) 368-9152 before you come in.', true); }
-    send.disabled = false;
     send.textContent = 'Book appointment';
+    send.disabled = false;
     await refresh();
   });
 
   dateField.min = today;
-  dateField.value = daysToShow()[0];
+  dateField.required = timeField.required = true;
   dateField.addEventListener('input', draw);
   timeField.addEventListener('change', draw);
-  document.querySelector('.picker').hidden = false;
-  draw();
+  send.disabled = true;
+  $('pick-note').textContent = 'Checking our open times…';
   refresh();
-  setInterval(() => { if (live && !document.hidden) refresh(); }, 60000);
+  setInterval(() => { if (!document.hidden && !send.textContent.startsWith('Booking')) refresh(); }, 60000);
 })();
 </script>
 </body>
