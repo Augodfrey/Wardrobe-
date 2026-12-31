@@ -67,7 +67,7 @@
         <h1>Smog checks. <em>10–15 minutes.</em></h1>
         <a class="where" href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span><b>Beside Quick Fit Tires on Folsom Blvd</b>Cross streets: Routier Rd and La Loma Dr</span></a>
       </div>
-      <a class="hero-coupon" href="#coupon"><img src="images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="1024" height="1527"></a>
+      <div class="hero-coupon"><a href="#coupon"><img src="images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="1024" height="1527"></a><button class="button big" type="button" id="hero-email">Get Coupon by Email</button></div>
       <div class="hero-main">
         <div class="bookbox">
           <h2 class="plain">Book a smog check</h2>
@@ -141,9 +141,16 @@
     <div class="wrap coupon">
       <div>
         <h2>Smog coupon</h2>
-        <p class="lead">No sign-up needed. Show it on your phone or print it, then book or drive in.</p>
+        <p class="lead">Show it on your phone or print it, then book or drive in.</p>
         <p class="intro">Includes a free retest if your vehicle doesn’t pass. Plus the $8.25 certificate. Some trucks, SUVs and vans cost extra. 1999 and older vehicles are regular price. Restrictions apply.</p>
-        <div class="actions"><a class="button" href="#book">Book With Coupon</a><button class="button ghost" type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Print</button><a class="button ghost" href="images/coupon.jpg" download="smog-zone-coupon.jpg">Save to Phone</a></div>
+        <button class="button big" type="button" id="get-coupon">Get Coupon by Email</button>
+        <form class="coupon-email" id="coupon-email" hidden>
+          <label for="coupon-to">Type your email address</label>
+          <div><input id="coupon-to" name="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254" required><button class="button" type="submit">Send</button></div>
+          <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="result" role="status">We’ll send it to you, and Smog Zone will see your request.</p>
+        </form>
+        <div class="actions"><a class="button ghost" href="#book">Book With Coupon</a><button class="button ghost" type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg>Print</button><a class="button ghost" href="images/coupon.jpg" download="smog-zone-coupon.jpg">Save to Phone</a></div>
       </div>
       <img class="coupon-img" src="images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="1024" height="1527" loading="lazy">
     </div>
@@ -365,6 +372,36 @@ document.getElementById('print').addEventListener('click', () => window.print())
   const near = new IntersectionObserver(seen => { if (seen.some(x => x.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '600px' });
   near.observe(document.getElementById('reviews-mark'));
 })();
+
+// Emails the coupon to the customer, with a notice to the shop
+const couponButtons = [document.getElementById('hero-email'), document.getElementById('get-coupon')];
+couponButtons.forEach(b => b.addEventListener('click', () => {
+  const form = document.getElementById('coupon-email');
+  b.after(form); // the one form opens under whichever button was used
+  form.hidden = false;
+  couponButtons.forEach(x => { x.hidden = x === b; });
+  document.getElementById('coupon-to').focus();
+}));
+document.getElementById('coupon-email').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget, send = form.querySelector('button'), result = form.querySelector('.result');
+  if (send.disabled) return;
+  const say = (text, bad) => { result.textContent = text; result.classList.toggle('bad', Boolean(bad)); };
+  const email = form.elements.email.value.trim(), body = new FormData(form);
+  send.disabled = true;
+  send.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/coupon', { method: 'POST', body });
+    const data = await r.json();
+    if (data.ok) {
+      say(`Coupon sent to ${email}. If you don’t see it in a few minutes, check your spam folder.`);
+      form.elements.email.value = '';
+    } else if (r.status === 400) say(data.error, true);
+    else throw new Error('unavailable');
+  } catch { say('We couldn’t email it right now. You can print it or save it to your phone from the Smog Coupon section.', true); }
+  send.disabled = false;
+  send.textContent = 'Send';
+});
 
 // Day and time picker, live from the shop app: times already booked, or needed for cars on
 // open work orders, are left out. If the app can't be reached, the picker shows the usual

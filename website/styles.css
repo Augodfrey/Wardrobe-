@@ -129,6 +129,12 @@ article > p { color: var(--muted); }
 
 
 .coupon { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.hero-coupon .button { width: 100%; margin-top: 16px; }
+.coupon-email { margin: 20px 0; padding: 20px; border: 1px solid var(--accent); border-radius: 18px; background: var(--bg); }
+.coupon-email div { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 12px; }
+.coupon-email input:not(.trap) { flex: 1 1 200px; width: auto; margin: 0; }
+.coupon-email .result { font-size: 14px; }
+[hidden] { display: none !important; }
 .coupon-img { justify-self: center; width: min(100%, 440px); }
 
 .shopshots { display: grid; grid-template-columns: 1.900fr 1fr 1fr 1fr; gap: 18px; align-items: center; }
