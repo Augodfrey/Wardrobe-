@@ -1,4 +1,156 @@
 {
+  "redirects": [
+    {
+      "source": "/smog-check",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/star-station",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/star-station/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-coupons",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-coupons/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-location",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-location/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-our-smog-center",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-our-smog-center/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-services",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-services/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-center",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-center/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-near-me",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smog-check-near-me/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smogcheck-tips",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/smogcheck-tips/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/appointment",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/appointment/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

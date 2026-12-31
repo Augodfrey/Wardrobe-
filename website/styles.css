@@ -62,6 +62,9 @@ nav a:hover { color: var(--accent); }
 .where span { color: var(--soft); font-size: 16px; }
 .where b { display: block; color: var(--ink); font-size: 18px; }
 .where:hover b { text-decoration: underline; }
+h1 span { display: block; margin-top: 10px; font-size: .42em; }
+.areas { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+.areas li { padding: 9px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--raised); font-weight: 700; }
 .landmark { padding: 14px 16px; border-left: 4px solid var(--alt); background: var(--bg); }
 .bookbox { margin: 0 0 16px; padding: 18px 16px; border: 1px solid var(--accent); border-radius: 18px; background: var(--raised); }
 .bookbox p { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
