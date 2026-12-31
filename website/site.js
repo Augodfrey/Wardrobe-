@@ -114,6 +114,62 @@ document.getElementById('coupon-email').addEventListener('submit', async e => {
   send.textContent = 'Send';
 });
 
+// Say the vehicle instead of typing it. The button shows only in browsers that can listen;
+// the browser turns the speech into text, and this site never gets the recording.
+(() => {
+  const Listen = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Listen) return;
+  const box = document.querySelector('.say'), button = document.getElementById('say-car'), name = button.querySelector('span'), note = box.querySelector('p');
+  const field = id => document.getElementById(id);
+  const MAKES = ['Acura', 'Alfa Romeo', 'Aston Martin', 'Audi', 'Bentley', 'BMW', 'Buick', 'Cadillac', 'Chevrolet', 'Chrysler', 'Dodge', 'Ferrari', 'Fiat', 'Ford', 'Genesis', 'GMC', 'Honda', 'Hummer', 'Hyundai', 'Infiniti', 'Isuzu', 'Jaguar', 'Jeep', 'Kia', 'Lamborghini', 'Land Rover', 'Lexus', 'Lincoln', 'Maserati', 'Mazda', 'Mercedes-Benz', 'Mercury', 'Mini', 'Mitsubishi', 'Nissan', 'Oldsmobile', 'Plymouth', 'Pontiac', 'Porsche', 'Ram', 'Saab', 'Saturn', 'Scion', 'Smart', 'Subaru', 'Suzuki', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo'];
+  const ALSO = { chevy: 'Chevrolet', vw: 'Volkswagen', 'mercedes benz': 'Mercedes-Benz', mercedes: 'Mercedes-Benz', infinity: 'Infiniti', 'range rover': 'Land Rover', caddy: 'Cadillac' };
+  const known = [...MAKES.map(m => [m.toLowerCase(), m]), ...Object.entries(ALSO)].sort((a, b) => b[0].length - a[0].length);
+  const parse = said => {
+    let text = ` ${said.replace(/[.,!?]/g, ' ').replace(/\b(19|20) (\d\d)\b/, '$1$2')} `, year = '', make = '';
+    const y = text.match(/\b(19[5-9]\d|20[0-4]\d)\b/);
+    if (y) { year = y[1]; text = text.replace(y[1], ' '); }
+    for (const [heard, real] of known) {
+      const at = text.toLowerCase().indexOf(` ${heard} `);
+      if (at < 0) continue;
+      make = real;
+      // Words before the make are small talk ("I have a"), unless nothing follows it
+      const after = text.slice(at + heard.length + 1).trim();
+      text = heard === 'range rover' ? `Range Rover ${after}` : after;
+      break;
+    }
+    const words = text.trim().split(/\s+/).filter(w => w && !/^(a|an|the|it|its|it's|it’s|is|i|have|my|car|truck|vehicle|un|una|es|tengo|mi|carro|del|de|año)$/i.test(w));
+    if (!make && words.length) make = words.shift();
+    const model = words.join(' ');
+    return { year, make, model: model.charAt(0).toUpperCase() + model.slice(1) };
+  };
+  let ear = null;
+  const stop = () => { ear = null; name.textContent = 'Say Your Vehicle'; button.classList.remove('listening'); };
+  button.addEventListener('click', () => {
+    if (ear) { ear.stop(); return; }
+    const mine = ear = new Listen();
+    let answered = false;
+    mine.lang = /^es/i.test(navigator.language) ? 'es-US' : 'en-US';
+    mine.maxAlternatives = 1;
+    mine.onresult = e => {
+      answered = true;
+      const got = parse(e.results[0][0].transcript), missing = Object.keys(got).filter(k => !got[k]);
+      for (const k in got) if (got[k]) field(k).value = got[k].slice(0, field(k).maxLength);
+      note.textContent = `We heard: ${[got.year, got.make, got.model].filter(Boolean).join(' ') || 'nothing clear'}. ${missing.length ? `Please add the ${missing.join(' and ')}.` : 'Please check it’s right.'}`;
+      if (missing.length) field(missing[0]).focus();
+    };
+    mine.onerror = e => {
+      answered = true;
+      note.textContent = /not-allowed|service/.test(e.error) ? 'The microphone is turned off for this site. Please type your vehicle below.' : 'We didn’t catch that. Tap to try again, or type it below.';
+    };
+    mine.onend = () => { if (!answered) note.textContent = 'We didn’t catch that. Tap to try again, or type it below.'; if (ear === mine) stop(); };
+    name.textContent = 'Listening… tap to stop';
+    button.classList.add('listening');
+    note.textContent = 'Say the year, make and model.';
+    try { mine.start(); } catch { stop(); note.textContent = 'Please type your vehicle below.'; }
+  });
+  box.hidden = false;
+})();
+
 // Day and time picker, live from the shop app: times already booked, or needed for cars on
 // open work orders, are left out. If the app can't be reached, the picker shows the usual
 // times (every 30 minutes, 8:00 AM to 4:30 PM, Monday to Saturday) and customers call to confirm.
