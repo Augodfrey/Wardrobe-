@@ -46,7 +46,7 @@ export async function POST(request) {
     await send('coupon', email, {
       to: [email], reply_to: BUSINESS_EMAIL, subject: 'Your $39.75 Smog Zone coupon',
       html: page(`<p>Thanks for asking for our coupon. Show it before your test, on your phone or printed.</p>${image}
-        <p><b>Smog Zone</b><br>10083 Folsom Blvd, Suite D, Rancho Cordova, CA 95670<br>Beside Quick Fit Tires and the Guatemala store. On the other side: Chevron and Baskin-Robbins.<br>${PHONE}<br>Monday to Saturday, 8 AM to 5 PM</p>
+        <p><b>Smog Zone</b><br>10083 Folsom Blvd, Suite D, Rancho Cordova, CA 95670<br>Between Quick Fit Tires and the Chevron gas station with Baskin-Robbins<br>${PHONE}<br>Monday to Saturday, 8 AM to 5 PM</p>
         <p>$39.75 plus the $8.25 certificate, for most 2000 and newer cars and light trucks. Some trucks, SUVs and vans cost extra. Restrictions apply.</p>
         <p><a href="${SITE}/#book">Book a time</a> or just drive in.</p>
         <p style="font-size:13px;color:#5b6472">You got this email because this address was entered at smogzone.net. If that wasn’t you, you can ignore it.</p>`),
