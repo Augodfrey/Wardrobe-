@@ -78,7 +78,7 @@
             <div class="times" role="group" aria-labelledby="time-label"></div>
           </div>
           <a class="button big" href="#book" id="go">Book a Smog Check</a>
-          <p id="pick-note">These are our open times right now. Next, add your name and phone.</p>
+          <p id="pick-note">These are our open times right now. Tap a time to book it.</p>
         </div>
         <div class="pair">
           <a class="button ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Directions</a>
@@ -223,22 +223,20 @@
         <p class="lead">Pick an open time below, or call and we will book it for you.</p>
         <p><a class="phone" href="tel:+19163689152">(916) 368-9152</a></p>
         <p class="intro" id="book-note">Your time is held as soon as you book.</p>
+        <p class="intro">We only ask for what we need to book you. No VIN, plate or address.</p>
       </div>
       <!-- Books straight into the shop app (see SHOP_APP below). -->
       <form>
         <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
-        <label>Full name <input id="name" name="name" autocomplete="name" required></label>
+        <label>First name <input id="name" name="name" autocomplete="given-name" maxlength="40" required></label>
         <label>Phone <input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
-        <label>Email (optional) <input id="email" name="email" type="email" autocomplete="email"></label>
-        <label>License plate <input id="plate" name="plate" maxlength="10" autocapitalize="characters"></label>
         <div class="car full">
-          <label>Year <input id="year" name="year" inputmode="numeric" maxlength="4" placeholder="2018"></label>
-          <label>Make <input id="make" name="make" maxlength="40" placeholder="Toyota"></label>
-          <label>Model <input id="model" name="model" maxlength="40" placeholder="Camry"></label>
+          <label>Year <input id="year" name="year" inputmode="numeric" pattern="[0-9]{4}" title="4-digit year, like 2018" maxlength="4" placeholder="2018" required></label>
+          <label>Make <input id="make" name="make" maxlength="40" placeholder="Toyota" required></label>
+          <label>Model <input id="model" name="model" maxlength="40" placeholder="Camry" required></label>
         </div>
         <label>Date <input id="date" name="preferred_date" type="date"></label>
         <label>Time <select id="time" name="preferred_time"><option value="">Choose a time</option></select></label>
-        <label class="full">Anything else? <textarea id="message" name="message" rows="3"></textarea></label>
         <label class="tick full"><input id="use_coupon" name="use_coupon" type="checkbox" checked> <span>Use the $39.75 online coupon</span></label>
         <label class="tick full"><input id="sms_opt_in" name="sms_opt_in" type="checkbox"> <span>Text me a confirmation and updates about my visit. Message and data rates may apply. Reply STOP to opt out.</span></label>
         <p class="result full" role="status" hidden></p>
@@ -437,6 +435,11 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     b.addEventListener('click', onClick);
     box.append(b);
   };
+  // Picking a time goes straight to the booking form
+  const toForm = () => {
+    form.scrollIntoView({ behavior: 'instant', block: 'start' });
+    $('name').focus({ preventScroll: true });
+  };
   const draw = () => {
     const iso = dateField.value, open = timesFor(iso), chosen = timeField.value;
     dateField.setCustomValidity(iso && !open.length ? 'No open times that day. Please pick another day.' : '');
@@ -446,7 +449,7 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     daysBox.replaceChildren();
     timesBox.replaceChildren();
     [...days.keys()].slice(0, 12).forEach(d => button(daysBox, d === iso, [d === today ? 'Today' : label(d, { weekday: 'short' }), label(d, { month: 'short', day: 'numeric' })], () => { dateField.value = d; draw(); }));
-    open.forEach(t => button(timesBox, t === timeField.value, [t], () => { timeField.value = t; draw(); }));
+    open.forEach(t => button(timesBox, t === timeField.value, [t], () => { timeField.value = t; draw(); toForm(); }));
     [daysBox, timesBox].forEach((b, i) => b.children[focused[i]]?.focus({ preventScroll: true }));
     $('go').textContent = iso && timeField.value ? `Book ${label(iso, { weekday: 'short', month: 'short', day: 'numeric' })} at ${timeField.value}` : 'Book a Smog Check';
   };
@@ -461,7 +464,7 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     document.querySelector('.picker').hidden = false;
     send.disabled = false;
     $('go').href = '#book';
-    $('pick-note').textContent = live ? 'These are our open times right now. Next, add your name and phone.' : 'Pick a day and time, then call us to confirm it.';
+    $('pick-note').textContent = live ? 'These are our open times right now. Tap a time to book it.' : 'Tap a day and a time, then call us to confirm it.';
     $('book-note').textContent = live ? 'Your time is held as soon as you book.' : 'Your time is held once you call us to confirm it.';
     draw();
   };
@@ -498,8 +501,7 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
       return;
     }
     const body = new FormData();
-    for (const n of ['name', 'phone', 'email', 'year', 'make', 'model', 'plate', 'website']) body.set(n, form.elements[n].value);
-    body.set('notes', form.elements.message.value);
+    for (const n of ['name', 'phone', 'year', 'make', 'model', 'website']) body.set(n, form.elements[n].value);
     body.set('date', iso);
     body.set('time', slot.time);
     if ($('use_coupon').checked) { body.set('use_coupon', 'on'); body.set('coupon_code', 'ONLINE'); }
