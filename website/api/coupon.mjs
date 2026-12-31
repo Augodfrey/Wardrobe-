@@ -4,6 +4,7 @@
 //   COUPON_FROM      a sender on a domain verified there, e.g. Smog Zone <coupons@smogzone.net>
 //   BUSINESS_EMAIL   where the shop gets its notice
 import { createHash } from 'node:crypto';
+import { sameSite, tooMany } from './_guard.mjs';
 
 const SITE = 'https://smogzone.net', PHONE = '(916) 368-9152';
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -28,6 +29,9 @@ async function send(kind, email, message) {
 }
 
 export async function POST(request) {
+  if (!request.headers.get('origin') || !sameSite(request)) return fail('not allowed', 403);
+  if (!(Number(request.headers.get('content-length')) <= 4096)) return fail('too large', 413);
+  if (tooMany(request, 'coupon', 5)) return fail('That’s a lot of requests. Please try again in 10 minutes.', 429);
   let form;
   try { form = await request.formData(); } catch { return fail('Please enter your email address.', 400); }
   if (form.get('website')) return reply({ ok: true }); // spam bots fill the hidden field

@@ -3,6 +3,8 @@
 //   /api/google?part=reviews  rating, number of reviews, and the reviews Google picks (5 at most)
 // Runs on the server so the key stays private. Set GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID in the
 // Vercel project. Google does not allow saving this content, so every answer is fetched fresh.
+import { sameSite, tooMany } from './_guard.mjs';
+
 const FIELDS = {
   hours: 'businessStatus,currentOpeningHours',
   reviews: 'rating,userRatingCount,reviews,googleMapsUri',
@@ -12,6 +14,8 @@ const reply = (body, status = 200) => Response.json(body, { status, headers: { '
 export async function GET(request) {
   const part = new URL(request.url, 'http://localhost').searchParams.get('part');
   if (!Object.hasOwn(FIELDS, part ?? '')) return reply({ error: 'unknown part' }, 400);
+  if (!sameSite(request)) return reply({ error: 'not allowed' }, 403);
+  if (tooMany(request, 'google', 60)) return reply({ error: 'too many requests' }, 429);
   const { GOOGLE_PLACES_API_KEY: key, GOOGLE_PLACE_ID: place } = process.env;
   if (!key || !place) return reply({ error: 'not set up' }, 503);
   try {

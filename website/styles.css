@@ -157,7 +157,7 @@ figcaption b { display: block; color: var(--ink); font-size: 15px; }
 .score strong { font-size: 52px; font-weight: 900; line-height: 1; }
 .stars { color: #b26a00; font-size: 20px; letter-spacing: 2px; }
 .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 28px 0 20px; }
-.reviews li { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.reviews li { min-width: 0; overflow-wrap: anywhere; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
 .reviews p { margin: 8px 0; white-space: pre-line; }
 .reviews .read { font-size: 14px; font-weight: 700; }
 .who { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
@@ -195,7 +195,7 @@ input, select, textarea { display: block; width: 100%; min-height: 48px; margin-
 .line a { font-weight: 800; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 700; color: var(--muted); }
-td { text-align: right; color: var(--ink); }
+td { text-align: right; color: var(--ink); overflow-wrap: anywhere; }
 .today th { color: var(--ink); }
 .today td { color: var(--accent); }
 .map { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 280px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: repeating-linear-gradient(0deg, transparent 0 27px, var(--line) 27px 28px), repeating-linear-gradient(90deg, transparent 0 27px, var(--line) 27px 28px), var(--bg); text-align: center; text-decoration: none; }
