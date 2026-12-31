@@ -241,6 +241,7 @@ footer { padding: 72px 0 32px; color: var(--muted); font-size: 15px; }
   .hero .wrap { gap: 24px; }
   .hero-head p:last-child, .hero-head .where { margin-bottom: 0; }
   .hero-coupon { grid-area: auto; width: min(100%, 420px); }
+  .visit { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .panels { gap: 18px; margin-top: 32px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .foot { grid-template-columns: 1fr 1fr; }
