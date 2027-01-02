@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { sameSite, tooMany } from './_guard.mjs';
 
-const SITE = 'https://smogzone.net', PHONE = '(916) 368-9152';
+const SITE = 'https://www.smogzone.net', PHONE = '(916) 368-9152';
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const fail = (error, status) => reply({ ok: false, error }, status);
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
