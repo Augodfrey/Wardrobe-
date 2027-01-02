@@ -32,7 +32,7 @@ export async function GET(request) {
   if (!sameSite(request)) return reply({ error: 'not allowed' }, 403);
   if (tooMany(request, 'google', 60)) return reply({ error: 'too many requests' }, 429);
   const key = process.env.GOOGLE_PLACES_API_KEY?.trim(), set = process.env.GOOGLE_PLACE_ID?.trim();
-  if (!key) return reply({ error: 'not set up' }, 503);
+  if (!key) return reply({ error: 'not set up', code: 'GOOGLE_PLACES_API_KEY' in process.env ? 'key-blank' : 'key-missing' }, 503);
   try {
     const place = set || await findShop(key);
     const r = await ask(`places/${encodeURIComponent(place)}?languageCode=en`, key, FIELDS[part]);
