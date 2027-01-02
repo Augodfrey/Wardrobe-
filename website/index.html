@@ -310,15 +310,15 @@
         <h2>Book a smog check</h2>
         <p class="lead">Pick an open time below, or call and we will book it for you.</p>
         <p><a class="phone" href="tel:+19163689152">(916) 368-9152</a></p>
-        <p class="intro" id="book-note">Your time is held as soon as you book.</p>
+        <p class="intro" id="book-note">We hold your time and contact you to confirm it.</p>
         <p class="intro">We only ask for what we need to book you. No VIN, plate or address.</p>
       </div>
-      <!-- Books into the shop app and emails a confirmation, through api/book.mjs. -->
+      <!-- Books into the shop app and emails the shop and customer, through api/book.mjs. -->
       <form>
         <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
         <label>First name <input id="name" name="name" autocomplete="given-name" maxlength="40" required></label>
         <label>Phone <input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
-        <label class="full">Email <small>(optional, for your confirmation)</small> <input id="email" name="email" type="email" autocomplete="email" maxlength="254"></label>
+        <label class="full">Email <small>(so we can confirm your appointment)</small> <input id="email" name="email" type="email" autocomplete="email" maxlength="254"></label>
         <div class="say full" hidden>
           <button class="button ghost" type="button" id="say-car"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Say Your Vehicle</span></button>
           <p role="status">Tap and say it, like “2018 Toyota Camry.” Or type it below.</p>
@@ -333,7 +333,7 @@
         <label class="tick full"><input id="use_coupon" name="use_coupon" type="checkbox" checked> <span>Use the $39.75 online coupon</span></label>
         <label class="tick full"><input id="sms_opt_in" name="sms_opt_in" type="checkbox"> <span>Text me a confirmation and updates about my visit. Message and data rates may apply. Reply STOP to opt out.</span></label>
         <p class="result full" role="status" hidden></p>
-        <button class="button full" type="submit">Book appointment</button>
+        <button class="button full" type="submit">Request appointment</button>
       </form>
     </div>
   </section>

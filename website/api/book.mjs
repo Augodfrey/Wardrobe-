@@ -1,12 +1,13 @@
-// Books a time in the shop app, then emails a confirmation to the customer (if they gave an
-// address) and a notice to the shop. Email settings are in _mail.mjs. A problem with an email
-// never undoes the booking: the answer says whether the customer's email went out.
+// Takes an appointment request: holds the time in the shop app, emails the shop, and tells the
+// customer (if they gave an address) that the request came in. The shop confirms by replying to
+// its email, or with the Confirm button in it, which opens a reply already written. Email settings are in _mail.mjs. A problem with an email
+// never undoes the request: the answer says whether the customer's email went out.
 import { sameSite, tooMany } from './_guard.mjs';
 import { PHONE, SITE, businessEmail, esc, missingSettings, page, send, validEmail } from './_mail.mjs';
 
 const SHOP_APP = 'https://smog-shop-manager.vercel.app/book/api';
 const FIELDS = ['name', 'phone', 'email', 'year', 'make', 'model', 'date', 'time', 'use_coupon', 'coupon_code', 'sms_opt_in'];
-const UNSURE = `We could not confirm your booking. Please call ${PHONE} before you come in.`;
+const UNSURE = `We could not send your request. Please call ${PHONE} to book.`;
 const MAP = 'https://www.google.com/maps/dir/?api=1&destination=10083+Folsom+Boulevard+Suite+D+Rancho+Cordova+CA+95670';
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const fail = (error, status) => reply({ ok: false, error }, status);
@@ -45,19 +46,24 @@ export async function POST(request) {
     const plain = rows => rows.filter(r => r[1]).map(r => r.join(': ')).join('\n');
     const mine = [['When', when], ['Vehicle', car], ['Coupon', booked.coupon]];
     const theirs = [['When', when], ['Name', v.name], ['Phone', v.phone], ['Email', v.email], ['Vehicle', car], ['Coupon', booked.coupon]];
+    const confirm = v.email && `mailto:${encodeURIComponent(v.email)}?subject=${encodeURIComponent(`Confirmed: your smog check on ${when}`)}&body=${encodeURIComponent(
+      `Hi ${v.name},\n\nYour appointment is confirmed for ${when}.\n\nVehicle: ${car}\n${booked.coupon ? `Coupon: ${booked.coupon}\n` : ''}\nSmog Zone\n10083 Folsom Blvd, Suite D, Rancho Cordova, CA 95670\nBetween Quick Fit Tires and the Chevron gas station\n${PHONE}\n\nTo change or cancel, call us or reply to this email.\n\nThank you!`)}`;
+    const tel = `tel:${v.phone.replace(/[^\d+]/g, '')}`;
     const jobs = [send('booking-notice', unique, {
-      to: [shop], ...(v.email && { reply_to: v.email }), subject: `New booking: ${when}`,
-      html: page(`<p><b>New booking from your website</b></p><p>${list(theirs)}</p><p><a href="https://smog-shop-manager.vercel.app/appointments">Open Appointments</a></p>`),
-      text: `New booking from your website\n\n${plain(theirs)}\n\nhttps://smog-shop-manager.vercel.app/appointments`,
+      to: [shop], ...(v.email && { reply_to: v.email }), subject: `Appointment request: ${when}`,
+      html: page(`<p><b>New appointment request from your website</b></p><p>${list(theirs)}</p>
+        ${confirm ? `<p><a href="${esc(confirm)}" style="display:inline-block;padding:12px 22px;border-radius:8px;background:#0050b8;color:#fff;font-weight:bold;text-decoration:none">Confirm Appointment</a></p><p>The button opens an email that is already written. Just press Send. Or reply to this email to write your own.</p>` : `<p><b>No email given.</b> <a href="${esc(tel)}">Call ${esc(v.phone)}</a> to confirm.</p>`}
+        <p>The time is being held. If you can’t take it, tell the customer and cancel it in the app.</p><p><a href="https://smog-shop-manager.vercel.app/appointments">Open Appointments</a></p>`),
+      text: `New appointment request from your website\n\n${plain(theirs)}\n\n${v.email ? 'Reply to this email to confirm it with the customer.' : 'No email given. Call the customer to confirm.'}\nThe time is being held. If you can\'t take it, tell the customer and cancel it in the app.\n\nhttps://smog-shop-manager.vercel.app/appointments`,
     })];
     if (v.email) jobs.push(send('booking', unique, {
-      to: [v.email], reply_to: shop, subject: `You’re booked: ${when}`,
-      html: page(`<p>Your smog check at Smog Zone is booked.</p><p>${list(mine)}</p>
+      to: [v.email], reply_to: shop, subject: `We got your appointment request: ${when}`,
+      html: page(`<p>Thanks! We got your request for a smog check at Smog Zone. We are holding this time and will email or call you to confirm it.</p><p>${list(mine)}</p>
         <p><b>Smog Zone</b><br>10083 Folsom Blvd, Suite D, Rancho Cordova, CA 95670<br>Between Quick Fit Tires and the Chevron gas station with Baskin-Robbins<br><a href="${MAP}">Get directions</a></p>
         <p>Bring your DMV renewal notice if you have one. The test takes 10–15 minutes.</p>
-        <p>To change or cancel, call ${PHONE}.</p>
-        <p style="font-size:13px;color:#5b6472">You got this email because this address was entered with a booking at <a href="${SITE}">smogzone.net</a>. If that wasn’t you, please call us.</p>`),
-      text: `Your smog check at Smog Zone is booked.\n\n${plain(mine)}\n\nSmog Zone, 10083 Folsom Blvd, Suite D, Rancho Cordova, CA 95670. Between Quick Fit Tires and the Chevron gas station with Baskin-Robbins.\nDirections: ${MAP}\n\nBring your DMV renewal notice if you have one. The test takes 10-15 minutes.\nTo change or cancel, call ${PHONE}.\n\nYou got this email because this address was entered with a booking at smogzone.net. If that wasn't you, please call us.`,
+        <p>To change or cancel, reply to this email or call ${PHONE}.</p>
+        <p style="font-size:13px;color:#5b6472">You got this email because this address was entered with a request at <a href="${SITE}">smogzone.net</a>. If that wasn’t you, please call us.</p>`),
+      text: `Thanks! We got your request for a smog check at Smog Zone. We are holding this time and will email or call you to confirm it.\n\n${plain(mine)}\n\nSmog Zone, 10083 Folsom Blvd, Suite D, Rancho Cordova, CA 95670. Between Quick Fit Tires and the Chevron gas station with Baskin-Robbins.\nDirections: ${MAP}\n\nBring your DMV renewal notice if you have one. The test takes 10-15 minutes.\nTo change or cancel, reply to this email or call ${PHONE}.\n\nYou got this email because this address was entered with a request at smogzone.net. If that wasn't you, please call us.`,
     }));
     const done = await Promise.allSettled(jobs);
     done.forEach((d, i) => d.status === 'rejected' && console.error(i ? 'Booking email to customer' : 'Booking notice to shop', d.reason));

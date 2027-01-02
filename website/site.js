@@ -233,8 +233,8 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     document.querySelector('.picker').hidden = false;
     send.disabled = false;
     $('go').href = '#book';
-    $('pick-note').textContent = live ? 'These are our open times right now. Tap a time to book it.' : 'Tap a day and a time, then call us to confirm it.';
-    $('book-note').textContent = live ? 'Your time is held as soon as you book.' : 'Your time is held once you call us to confirm it.';
+    $('pick-note').textContent = live ? 'These are our open times right now. Tap a time to request it.' : 'Tap a day and a time, then call us to confirm it.';
+    $('book-note').textContent = live ? 'We hold your time and contact you to confirm it.' : 'Your time is held once you call us to confirm it.';
     draw();
   };
   // Online booking is on, but every time is taken
@@ -277,7 +277,7 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     if ($('use_coupon').checked) { body.set('use_coupon', 'on'); body.set('coupon_code', 'ONLINE'); }
     if ($('sms_opt_in').checked) body.set('sms_opt_in', 'on');
     send.disabled = true;
-    send.textContent = 'Booking…';
+    send.textContent = 'Sending…';
     say('');
     try {
       const r = await fetch('/api/book', { method: 'POST', body });
@@ -286,11 +286,11 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
         const when = `${label(iso, { weekday: 'long', month: 'long', day: 'numeric' })} at ${slot.label}`;
         const email = form.elements.email.value;
         form.reset();
-        say(`You're booked for ${when}.${data.emailed ? ` We emailed your confirmation to ${email}.` : ''}${data.coupon ? ' Your coupon is on the appointment.' : ''} To change it, call (916) 368-9152.`);
+        say(`We got your request for ${when}. We are holding that time and will ${email ? 'email or call' : 'call'} you to confirm it.${data.emailed ? ` A copy was sent to ${email}.` : ''}${data.coupon ? ' Your coupon is included.' : ''} To change it, call (916) 368-9152.`);
         dateField.value = iso;
       } else say(data.error || 'Something went wrong. Please call (916) 368-9152.', true);
-    } catch { say('We could not confirm your booking. Please call (916) 368-9152 before you come in.', true); }
-    send.textContent = 'Book appointment';
+    } catch { say('We could not send your request. Please call (916) 368-9152 to book.', true); }
+    send.textContent = 'Request appointment';
     send.disabled = false;
     await refresh();
   });
@@ -301,5 +301,5 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
   timeField.addEventListener('change', draw);
   show(days, false);
   refresh();
-  setInterval(() => { if (!document.hidden && !send.textContent.startsWith('Booking')) refresh(); }, 60000);
+  setInterval(() => { if (!document.hidden && !send.textContent.startsWith('Sending')) refresh(); }, 60000);
 })();
