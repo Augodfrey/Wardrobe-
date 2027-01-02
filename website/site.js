@@ -271,7 +271,7 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
       return;
     }
     const body = new FormData();
-    for (const n of ['name', 'phone', 'year', 'make', 'model', 'website']) body.set(n, form.elements[n].value);
+    for (const n of ['name', 'phone', 'email', 'year', 'make', 'model', 'website']) body.set(n, form.elements[n].value);
     body.set('date', iso);
     body.set('time', slot.time);
     if ($('use_coupon').checked) { body.set('use_coupon', 'on'); body.set('coupon_code', 'ONLINE'); }
@@ -280,12 +280,13 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     send.textContent = 'Booking…';
     say('');
     try {
-      const r = await fetch(SHOP_APP + '/book/api', { method: 'POST', body });
+      const r = await fetch('/api/book', { method: 'POST', body });
       const data = await r.json();
       if (data.ok) {
         const when = `${label(iso, { weekday: 'long', month: 'long', day: 'numeric' })} at ${slot.label}`;
+        const email = form.elements.email.value;
         form.reset();
-        say(`You're booked for ${when}.${data.coupon ? ' Your coupon is on the appointment.' : ''} To change it, call (916) 368-9152.`);
+        say(`You're booked for ${when}.${data.emailed ? ` We emailed your confirmation to ${email}.` : ''}${data.coupon ? ' Your coupon is on the appointment.' : ''} To change it, call (916) 368-9152.`);
         dateField.value = iso;
       } else say(data.error || 'Something went wrong. Please call (916) 368-9152.', true);
     } catch { say('We could not confirm your booking. Please call (916) 368-9152 before you come in.', true); }
