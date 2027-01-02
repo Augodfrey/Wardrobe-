@@ -171,7 +171,7 @@ document.getElementById('coupon-email').addEventListener('submit', async e => {
 })();
 
 // Day and time picker, live from the shop app: times already booked, or needed for cars on
-// open work orders, are left out. If the app can't be reached, the picker shows the usual
+// open work orders, are left out. If the app can't be reached or booking is off, it shows the usual
 // times (every 30 minutes, 8:00 AM to 4:30 PM, Monday to Saturday) and customers call to confirm.
 const SHOP_APP = 'https://smog-shop-manager.vercel.app';
 (() => {
@@ -237,7 +237,7 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
     $('book-note').textContent = live ? 'Your time is held as soon as you book.' : 'Your time is held once you call us to confirm it.';
     draw();
   };
-  // The shop turned online booking off, or every time is taken
+  // Online booking is on, but every time is taken
   const closed = () => {
     live = false;
     document.querySelector('.picker').hidden = true;
@@ -252,7 +252,8 @@ const SHOP_APP = 'https://smog-shop-manager.vercel.app';
       const r = await fetch(SHOP_APP + '/book/api', { signal: AbortSignal.timeout(20000) });
       const data = await r.json();
       if (!r.ok || !Array.isArray(data.days)) throw new Error('unavailable');
-      if (data.enabled && data.days.length) show(new Map(data.days.map(d => [d.date, d.times])), true);
+      if (!data.enabled) show(usual(), false); // online booking is off: customers still pick a time, then call
+      else if (data.days.length) show(new Map(data.days.map(d => [d.date, d.times])), true);
       else closed();
     } catch { show(usual(), false); }
   };
