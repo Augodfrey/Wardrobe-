@@ -8,7 +8,8 @@ import { sameSite, tooMany } from './_guard.mjs';
 
 const SITE = 'https://www.smogzone.net', PHONE = '(916) 368-9152';
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-const fail = (error, status) => reply({ ok: false, error }, status);
+// `code` says which part failed (never any key or address), so a problem can be found without the logs
+const fail = (error, status, code) => reply({ ok: false, error, code }, status);
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const image = `<p><img src="${SITE}/images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="420" style="max-width:100%;height:auto"></p>`;
 const page = body => `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#10151c">${body}</div>`;
@@ -25,7 +26,12 @@ async function send(kind, email, message) {
     body: JSON.stringify({ from: process.env.COUPON_FROM, ...message }),
     signal: AbortSignal.timeout(10000),
   });
-  if (!r.ok) throw new Error(`Resend ${r.status} ${(await r.text()).slice(0, 300)}`);
+  if (!r.ok) {
+    const text = await r.text();
+    let name = '';
+    try { name = String(JSON.parse(text).name ?? '').replace(/[^a-z_]/g, '').slice(0, 40); } catch {}
+    throw Object.assign(new Error(`Resend ${r.status} ${text.slice(0, 300)}`), { code: `mail-${r.status} ${name}`.trim() });
+  }
 }
 
 export async function POST(request) {
@@ -40,7 +46,7 @@ export async function POST(request) {
   const { RESEND_API_KEY, COUPON_FROM, BUSINESS_EMAIL } = process.env;
   if (!RESEND_API_KEY || !COUPON_FROM || !BUSINESS_EMAIL) {
     console.error('Coupon email is not set up');
-    return fail('unavailable', 503);
+    return fail('unavailable', 503, 'setup');
   }
   try {
     await send('coupon', email, {
@@ -54,7 +60,7 @@ export async function POST(request) {
     });
   } catch (e) {
     console.error('Coupon to customer', e);
-    return fail('unavailable', 503);
+    return fail('unavailable', 503, typeof e.code === 'string' ? e.code : `mail-${e.name}`);
   }
   // The customer has the coupon by now, so a problem here is only logged
   await send('notice', email, {
