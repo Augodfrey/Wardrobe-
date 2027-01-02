@@ -14,16 +14,19 @@ const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const image = `<p><img src="${SITE}/images/coupon.jpg" alt="Smog Zone coupon: $39.75 smog check plus $8.25 certificate, with a free retest if your vehicle doesn’t pass" width="420" style="max-width:100%;height:auto"></p>`;
 const page = body => `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#10151c">${body}</div>`;
 
+// Just the address from a typed-in setting, so stray quotes, spaces or brackets around it do no harm
+const address = v => (v ?? '').match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)?.[0];
+
 // Each address gets one coupon a day: Resend skips a repeat of the same key for 24 hours.
 async function send(kind, email, message) {
   const day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json',
+      Authorization: `Bearer ${process.env.RESEND_API_KEY.trim()}`, 'Content-Type': 'application/json',
       'Idempotency-Key': `${kind}-${day}-${createHash('sha256').update(email).digest('hex')}`,
     },
-    body: JSON.stringify({ from: process.env.COUPON_FROM, ...message }),
+    body: JSON.stringify({ from: `Smog Zone <${address(process.env.COUPON_FROM)}>`, ...message }),
     signal: AbortSignal.timeout(10000),
   });
   if (!r.ok) {
@@ -43,10 +46,11 @@ export async function POST(request) {
   if (form.get('website')) return reply({ ok: true }); // spam bots fill the hidden field
   const email = String(form.get('email') ?? '').trim().toLowerCase();
   if (email.length > 254 || !/^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[a-z0-9-]{2,}$/.test(email)) return fail('Please check your email address.', 400);
-  const { RESEND_API_KEY, COUPON_FROM, BUSINESS_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !COUPON_FROM || !BUSINESS_EMAIL) {
-    console.error('Coupon email is not set up');
-    return fail('unavailable', 503, 'setup');
+  const BUSINESS_EMAIL = address(process.env.BUSINESS_EMAIL);
+  const missing = [!process.env.RESEND_API_KEY?.trim() && 'key', !address(process.env.COUPON_FROM) && 'from', !BUSINESS_EMAIL && 'business'].filter(Boolean);
+  if (missing.length) {
+    console.error('Coupon email is not set up:', missing.join(', '));
+    return fail('unavailable', 503, `setup ${missing.join(' ')}`);
   }
   try {
     await send('coupon', email, {
